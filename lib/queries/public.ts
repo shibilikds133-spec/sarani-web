@@ -1,7 +1,8 @@
-import { createClient } from '@/lib/supabase/server'
+import { unstable_cache } from 'next/cache'
+import { createAdminClient } from '@/lib/supabase/admin'
 
-export async function getPublicStats() {
-  const supabase = await createClient()
+async function _getPublicStats() {
+  const supabase = createAdminClient()
 
   const [
     issues,
@@ -17,8 +18,14 @@ export async function getPublicStats() {
   }
 }
 
-export async function getAuthors() {
-  const supabase = await createClient()
+export const getPublicStats = unstable_cache(
+  _getPublicStats,
+  ['public-stats'],
+  { revalidate: 120, tags: ['issues', 'articles'] },
+)
+
+async function _getAuthors() {
+  const supabase = createAdminClient()
   const { data } = await supabase
     .from('articles')
     .select('author_name, author_image_url')
@@ -43,3 +50,9 @@ export async function getAuthors() {
     }))
     .sort((a, b) => a.name.localeCompare(b.name, 'ml'))
 }
+
+export const getAuthors = unstable_cache(
+  _getAuthors,
+  ['public-authors'],
+  { revalidate: 120, tags: ['articles'] },
+)

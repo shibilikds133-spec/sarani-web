@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { Noto_Sans_Malayalam } from 'next/font/google'
 import './globals.css'
+import { Providers } from './providers'
 const notoSansMalayalam = Noto_Sans_Malayalam({
   subsets: ['malayalam', 'latin'],
   weight: ['400', '500', '600', '700', '800', '900'],
   variable: '--font-noto-malayalam',
 })
 
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani.in'
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani-web-master.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -68,7 +69,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ml">
-      <body className={`${notoSansMalayalam.variable} font-sans`}>{children}</body>
+      <body className={`${notoSansMalayalam.variable} font-sans`}>
+          <Providers>{children}</Providers>
+        </body>
     </html>
   )
 }

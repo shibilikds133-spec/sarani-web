@@ -1,6 +1,7 @@
+import { unstable_cache } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export async function getCategoriesWithCounts() {
+async function _getCategoriesWithCounts() {
   const supabase = createAdminClient()
   
   const { data, error } = await supabase
@@ -18,6 +19,12 @@ export async function getCategoriesWithCounts() {
     articleCount: cat.articles?.[0]?.count ?? 0
   }))
 }
+
+export const getCategoriesWithCounts = unstable_cache(
+  _getCategoriesWithCounts,
+  ['public-categories'],
+  { revalidate: 300, tags: ['categories'] }
+)
 
 export async function getCategory(id: string) {
   const supabase = createAdminClient()

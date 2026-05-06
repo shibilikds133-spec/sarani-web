@@ -1,8 +1,10 @@
 import { getMediaLibrary } from '@/lib/queries/media'
 import { uploadMedia, deleteMedia } from '@/lib/actions/upload.actions'
-import { Trash2, Upload, ExternalLink, FileIcon } from 'lucide-react'
+import { Trash2, ExternalLink, FileIcon } from 'lucide-react'
 import { formatDate } from '@/lib/utils/formatDate'
 import { revalidatePath } from 'next/cache'
+import Image from 'next/image'
+import { MediaUploadButton } from '@/components/admin/MediaUploadButton'
 
 export default async function AdminMediaPage() {
   const media = await getMediaLibrary()
@@ -37,13 +39,7 @@ export default async function AdminMediaPage() {
             <option value="issue-covers">Issue Covers</option>
             <option value="author-avatars">Author Avatars</option>
           </select>
-          <button 
-            type="submit"
-            className="inline-flex items-center gap-2 rounded-md bg-sarani-leaf px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sarani-leaf/90 transition-colors"
-          >
-            <Upload size={18} />
-            Upload
-          </button>
+          <MediaUploadButton />
         </form>
       </div>
 
@@ -57,11 +53,15 @@ export default async function AdminMediaPage() {
             <div key={item.id} className="group relative rounded-md border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
               <div className="aspect-square bg-slate-100 flex items-center justify-center overflow-hidden">
                 {item.mime_type?.startsWith('image/') ? (
-                  <img 
-                    src={item.public_url} 
-                    alt={item.file_name} 
-                    className="w-full h-full object-cover transition-transform group-hover:scale-105"
-                  />
+                  <div className="relative w-full h-full">
+                    <Image
+                      src={item.public_url}
+                      alt={item.file_name}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                      className="object-cover transition-transform group-hover:scale-105"
+                    />
+                  </div>
                 ) : (
                   <FileIcon size={48} className="text-slate-300" />
                 )}

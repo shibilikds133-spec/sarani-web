@@ -114,3 +114,24 @@ export async function deleteStudentAccount(id: string) {
   revalidatePath('/admin/students')
   return { success: true }
 }
+
+export async function approveStudentAction(id: string) {
+  const { supabase } = await ensureAdmin()
+
+  // Force confirm the email in Auth using the admin client
+  const { error: authError } = await supabase.auth.admin.updateUserById(id, { 
+    email_confirm: true 
+  })
+
+  if (authError) console.error('Auth confirm error:', authError.message)
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({ status: 'approved' })
+    .eq('id', id)
+
+  if (error) return { error: error.message }
+
+  revalidatePath('/admin/students')
+  return { success: true }
+}

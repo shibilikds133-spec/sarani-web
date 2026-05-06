@@ -55,6 +55,8 @@ function renderContent(node: TipTapNode): React.ReactNode {
             src={node.attrs?.src} 
             alt={node.attrs?.alt || ''} 
             title={node.attrs?.title}
+            loading="lazy"
+            decoding="async"
             className="w-full rounded-lg shadow-sm" 
           />
           {node.attrs?.title && (

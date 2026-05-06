@@ -4,7 +4,7 @@ export async function getAdminStudents() {
   const supabase = createAdminClient()
   return supabase
     .from('profiles')
-    .select('id, full_name, email, school_name, class_name, roll_number, created_at')
+    .select('id, full_name, email, school_name, class_name, roll_number, status, created_at')
     .eq('is_student', true)
     .order('full_name')
 }

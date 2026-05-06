@@ -1,26 +1,39 @@
+import { unstable_cache } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export async function getPublishedIssues() {
-  const supabase = await createClient()
+async function _getPublishedIssues() {
+  const supabase = createAdminClient()
 
-  return supabase
+  return await supabase
     .from('issues')
     .select('id, title, slug, description, cover_image_url, issue_number, published_at')
     .eq('is_published', true)
     .order('published_at', { ascending: false })
 }
 
-export async function getIssueBySlug(slug: string) {
-  const supabase = await createClient()
+export const getPublishedIssues = unstable_cache(
+  _getPublishedIssues,
+  ['published-issues'],
+  { revalidate: 60, tags: ['issues'] },
+)
 
-  return supabase
+async function _getIssueBySlug(slug: string) {
+  const supabase = createAdminClient()
+
+  return await supabase
     .from('issues')
     .select('id, title, slug, description, cover_image_url, issue_number, published_at')
     .eq('slug', slug)
     .eq('is_published', true)
     .single()
 }
+
+export const getIssueBySlug = unstable_cache(
+  _getIssueBySlug,
+  ['issue-by-slug'],
+  { revalidate: 60, tags: ['issues'] },
+)
 
 export async function getAdminIssues() {
   const supabase = createAdminClient()

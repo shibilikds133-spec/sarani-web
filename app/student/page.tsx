@@ -1,6 +1,6 @@
-export const dynamic = 'force-dynamic'
-export const revalidate = 0
+// Caching handled by unstable_cache in query functions
 
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -185,10 +185,13 @@ export default async function HomePage() {
     <main className="min-h-screen bg-[#fdf6e3] text-[#2c241b]">
       <section className="relative isolate overflow-hidden border-b border-[#e8e4d9] bg-[#fdf6e3]">
         <div className="absolute inset-y-0 right-0 -z-10 hidden w-[61%] min-w-[660px] lg:block">
-          <img
+          <Image
             src={hero.imageUrl}
             alt={hero.imageAlt}
-            className="h-full w-full object-cover object-right-bottom"
+            fill
+            priority
+            sizes="61vw"
+            className="object-cover object-right-bottom"
           />
           <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#fdf6e3] via-[#fdf6e3]/80 to-transparent" />
         </div>

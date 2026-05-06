@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { getAdminStudents } from '@/lib/queries/students'
 import { Users, Plus } from 'lucide-react'
+import ApproveStudentButton from '@/components/admin/ApproveStudentButton'
 
 export default async function AdminStudentsPage() {
   const { data: students } = await getAdminStudents()
@@ -34,6 +35,7 @@ export default async function AdminStudentsPage() {
                 <th className="px-4 py-3 text-left font-semibold text-slate-700">Class</th>
                 <th className="px-4 py-3 text-left font-semibold text-slate-700">Roll</th>
                 <th className="px-4 py-3 text-left font-semibold text-slate-700">Email (Login)</th>
+                <th className="px-4 py-3 text-left font-semibold text-slate-700">Status</th>
                 <th className="px-4 py-3"></th>
               </tr>
             </thead>
@@ -45,13 +47,27 @@ export default async function AdminStudentsPage() {
                   <td className="px-4 py-3 text-slate-600">{student.class_name || '—'}</td>
                   <td className="px-4 py-3 text-slate-600">{student.roll_number || '—'}</td>
                   <td className="px-4 py-3 text-slate-400 font-mono text-xs">{student.email}</td>
+                  <td className="px-4 py-3">
+                    {student.status === 'approved' ? (
+                      <span className="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-green-700 border border-green-200">
+                        Approved
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center rounded-full bg-amber-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-amber-700 border border-amber-200">
+                        Pending
+                      </span>
+                    )}
+                  </td>
                   <td className="px-4 py-3 text-right">
-                    <Link
-                      href={`/admin/students/${student.id}`}
-                      className="text-xs font-semibold text-sarani-leaf hover:underline"
-                    >
-                      Edit
-                    </Link>
+                    <div className="flex items-center justify-end gap-3">
+                      {student.status === 'pending' && <ApproveStudentButton id={student.id} />}
+                      <Link
+                        href={`/admin/students/${student.id}`}
+                        className="text-xs font-semibold text-slate-400 hover:text-sarani-leaf hover:underline"
+                      >
+                        Edit
+                      </Link>
+                    </div>
                   </td>
                 </tr>
               ))}

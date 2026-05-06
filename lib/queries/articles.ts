@@ -1,10 +1,11 @@
+import { unstable_cache } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
 
-export async function getPublishedArticles(limit = 10, offset = 0) {
-  const supabase = await createClient()
+async function _getPublishedArticles(limit = 10, offset = 0) {
+  const supabase = createAdminClient()
 
-  return supabase
+  const { data, error } = await supabase
     .from('articles')
     .select(
       `
@@ -17,7 +18,15 @@ export async function getPublishedArticles(limit = 10, offset = 0) {
     .eq('is_published', true)
     .order('published_at', { ascending: false })
     .range(offset, offset + limit - 1)
+
+  return { data, error }
 }
+
+export const getPublishedArticles = unstable_cache(
+  _getPublishedArticles,
+  ['published-articles'],
+  { revalidate: 60, tags: ['articles'] },
+)
 
 export async function getArticlesByIssueId(issueId: string) {
   const supabase = await createClient()
@@ -30,10 +39,10 @@ export async function getArticlesByIssueId(issueId: string) {
     .order('published_at', { ascending: false })
 }
 
-export async function getArticleBySlug(slug: string) {
-  const supabase = await createClient()
+async function _getArticleBySlug(slug: string) {
+  const supabase = createAdminClient()
 
-  return supabase
+  return await supabase
     .from('articles')
     .select(
       `
@@ -47,6 +56,12 @@ export async function getArticleBySlug(slug: string) {
     .eq('is_published', true)
     .single()
 }
+
+export const getArticleBySlug = unstable_cache(
+  _getArticleBySlug,
+  ['article-by-slug'],
+  { revalidate: 60, tags: ['articles'] },
+)
 
 export async function getRelatedArticles(articleId: string, issueId: string) {
   const supabase = await createClient()
@@ -136,3 +151,4 @@ export async function getArticlesByCategorySlug(categorySlug: string) {
 
   return { category, articles: articles || [] }
 }
+

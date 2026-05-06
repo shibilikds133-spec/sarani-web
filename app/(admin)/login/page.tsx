@@ -2,6 +2,7 @@
 
 import { loginAction } from '@/lib/actions/auth.actions'
 import { useState, useTransition } from 'react'
+import Link from 'next/link'
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
@@ -57,6 +58,13 @@ export default function LoginPage() {
         >
           {isPending ? 'Signing in...' : 'Sign in'}
         </button>
+
+        <p className="mt-4 text-center text-sm text-slate-500">
+          Don&apos;t have an account?{' '}
+          <Link href="/signup" className="font-semibold text-sarani-leaf hover:underline">
+            Sign up
+          </Link>
+        </p>
       </form>
     </main>
   )

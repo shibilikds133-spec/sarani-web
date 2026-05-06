@@ -95,7 +95,7 @@ export function Header({
               <span>Login</span>
             </Link>
             <Link
-              href="/register"
+              href="/signup"
               className="inline-flex h-11 items-center rounded-[5px] border border-[#d8d4c9] px-6 text-[14px] font-bold text-[#2c241b] transition hover:bg-[#f4efe4]"
             >
               Sign Up

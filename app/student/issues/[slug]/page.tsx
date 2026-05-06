@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `${issue.title} - ലക്കം ${issue.issue_number} | സരണി`
   const description = issue.description || `സരണി മലയാളം ഡിജിറ്റൽ മാഗസിൻ - ലക്കം ${issue.issue_number}.`
   
-  const ogUrl = new URL('/api/og', process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani.in')
+  const ogUrl = new URL('/api/og', process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani-web-master.vercel.app')
   ogUrl.searchParams.set('title', `${issue.title} - ലക്കം ${issue.issue_number}`)
   ogUrl.searchParams.set('type', 'ലക്കം')
   if (issue.cover_image_url) {
@@ -70,7 +70,7 @@ export default async function IssueDetailPage({ params }: PageProps) {
   const hideAuthor = settings.hide_article_author === 'true'
 
   return (
-    <main className="min-h-screen pb-24">
+    <main className="min-h-screen pb-24 pt-[102px]">
       {/* Issue Header */}
       <header className="border-b border-[#e8e4d9] py-16 lg:py-24">
         <div className="mx-auto flex w-full max-w-[1672px] flex-col items-center gap-12 px-6 md:flex-row sm:px-10 lg:px-[50px]">
