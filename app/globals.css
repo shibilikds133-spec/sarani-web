@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'MVMSuparna';
+  src: url('/fonts/MVM-Suparna-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "Noto Sans Malayalam", "Manjari", "Kartika", Arial, Helvetica, sans-serif;
+  color-scheme: light;
+}
+
+body {
+  background: #fdf6e3;
+  color: #2c241b;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+.suparna-bold {
+  -webkit-text-stroke: 0.7px currentColor;
+  paint-order: stroke fill;
+}
