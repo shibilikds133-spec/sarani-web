@@ -3,32 +3,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getPublishedIssues } from '@/lib/queries/issues'
 
-const fallbackIssues = [
-  {
-    title: 'ഏപ്രിൽ 2026',
-    issue: 'ഇഷ്യൂ 26',
-    image: '/sarani/issue-april.png',
-    href: '/issues/april-2026',
-  },
-  {
-    title: 'മാർച്ച് 2026',
-    issue: 'ഇഷ്യൂ 25',
-    image: '/sarani/issue-march.png',
-    href: '/issues/march-2026',
-  },
-  {
-    title: 'ഫെബ്രുവരി 2026',
-    issue: 'ഇഷ്യൂ 24',
-    image: '/sarani/issue-february.png',
-    href: '/issues/february-2026',
-  },
-  {
-    title: 'ജനുവരി 2026',
-    issue: 'ഇഷ്യൂ 23',
-    image: '/sarani/issue-january.png',
-    href: '/issues/january-2026',
-  },
-]
+
 
 export async function IssuesSection() {
   const { data: issuesData } = await getPublishedIssues()
@@ -40,10 +15,7 @@ export async function IssuesSection() {
     href: `/issues/${issue.slug}`,
   }))
 
-  const displayIssues = [
-    ...dynamicIssues,
-    ...fallbackIssues.slice(dynamicIssues.length),
-  ].slice(0, 4)
+  const displayIssues = dynamicIssues.slice(0, 4)
 
   return (
     <div>

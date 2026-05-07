@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { getImageProps } from 'next/image'
 import Link from 'next/link'
 import {
   BookOpen,
@@ -84,20 +85,34 @@ export default async function HomePage() {
     return stat
   })
 
+  // Responsive Art Direction configuration
+  const commonImgProps = { alt: hero.imageAlt, fill: true, priority: true, quality: 100, sizes: '100vw' }
+  const { props: { srcSet: desktop } } = getImageProps({
+    ...commonImgProps,
+    src: settings.hero_image_desktop || settings.home_hero_image_url || heroFallback.imageUrl,
+  })
+  const { props: { srcSet: tablet } } = getImageProps({
+    ...commonImgProps,
+    src: settings.hero_image_tablet || settings.home_hero_image_url || heroFallback.imageUrl,
+  })
+  const { props: { srcSet: mobile, ...restImgProps } } = getImageProps({
+    ...commonImgProps,
+    src: settings.hero_image_mobile || settings.home_hero_image_url || heroFallback.imageUrl,
+  })
+
   return (
     <main className="min-h-screen bg-[#fdf6e3] text-[#2c241b]">
       {/* Hero */}
       <section className="relative isolate overflow-hidden border-b border-[#e8e4d9] bg-[#fdf6e3]">
-        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[61%] min-w-[660px] lg:block">
-          <Image
-            src={hero.imageUrl}
-            alt={hero.imageAlt}
-            fill
-            priority
-            sizes="61vw"
-            className="object-cover object-right-bottom"
-          />
-          <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#fdf6e3] via-[#fdf6e3]/80 to-transparent" />
+        <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[61%] lg:min-w-[660px]">
+          <picture>
+            <source media="(min-width: 1025px)" srcSet={desktop} />
+            <source media="(min-width: 768px)" srcSet={tablet} />
+            <source media="(max-width: 767px)" srcSet={mobile} />
+            <img {...restImgProps} className="object-cover object-right-bottom w-full h-full" />
+          </picture>
+          <div className="absolute inset-0 bg-[#fdf6e3]/70 lg:hidden" />
+          <div className="absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-[#fdf6e3] via-[#fdf6e3]/80 to-transparent lg:block" />
         </div>
 
         <div className="mx-auto flex min-h-[462px] w-full px-6 sm:px-10 lg:px-[50px]">

@@ -27,6 +27,13 @@ export function Header({
   const [isVisible, setIsVisible] = useState(true)
   const [hasScrolled, setHasScrolled] = useState(false)
   const pathname = usePathname()
+  const isStudentArea = pathname?.startsWith('/student')
+  const currentNavLinks = isStudentArea
+    ? [
+        ...navLinks,
+        { label: 'Leaderboard', href: '/student/leaderboard' },
+      ]
+    : navLinks
 
   useEffect(() => {
     let lastScrollY = window.scrollY
@@ -62,7 +69,7 @@ export function Header({
         </Link>
 
         <nav className="hidden items-start gap-7 pt-[19px] lg:flex xl:gap-[46px]">
-          {navLinks
+          {currentNavLinks
             .filter(link => {
               if (hideAuthor && link.label === 'Authors') return false;
               if (hideCategory && link.label === 'Categories') return false;
@@ -115,7 +122,7 @@ export function Header({
       {isMobileMenuOpen && (
         <div className="border-t border-[#e8e4d9] bg-[#fdf6e3] lg:hidden">
           <nav className="flex flex-col gap-4 px-6 py-5 sm:px-10">
-            {navLinks
+            {currentNavLinks
               .filter(link => {
                 if (hideAuthor && link.label === 'Authors') return false;
                 if (hideCategory && link.label === 'Categories') return false;

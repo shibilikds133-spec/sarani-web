@@ -2,7 +2,7 @@
 
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import Image, { getImageProps } from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -23,56 +23,7 @@ export const metadata: Metadata = {
   description: 'Malayalam digital magazine guest homepage.',
 }
 
-const fallbackIssues = [
-  {
-    title: 'ഏപ്രിൽ 2026',
-    issue: 'ഇഷ്യൂ 26',
-    image: '/sarani/issue-april.png',
-    href: '/issues/april-2026',
-  },
-  {
-    title: 'മാർച്ച് 2026',
-    issue: 'ഇഷ്യൂ 25',
-    image: '/sarani/issue-march.png',
-    href: '/issues/march-2026',
-  },
-  {
-    title: 'ഫെബ്രുവരി 2026',
-    issue: 'ഇഷ്യൂ 24',
-    image: '/sarani/issue-february.png',
-    href: '/issues/february-2026',
-  },
-  {
-    title: 'ജനുവരി 2026',
-    issue: 'ഇഷ്യൂ 23',
-    image: '/sarani/issue-january.png',
-    href: '/issues/january-2026',
-  },
-]
 
-const fallbackPopularArticles = [
-  {
-    title: 'സ്വപ്നങ്ങൾക്കൊരു ചിറക്',
-    author: 'ആര്യൻ തോമസ്',
-    date: 'മേയ് 10, 2024',
-    image: '/sarani/article-sun.png',
-    href: '/articles/swapnangalkkoru-chirak',
-  },
-  {
-    title: 'വായന ഒരു ജീവിതശൈലി',
-    author: 'നിമിഷ കെ.',
-    date: 'മേയ് 08, 2024',
-    image: '/sarani/article-book.png',
-    href: '/articles/vayana-oru-jeevithashaili',
-  },
-  {
-    title: 'പരിസ്ഥിതി: നമ്മോട് ഉത്തരവാദിത്വം',
-    author: 'അലീന മാത്യു',
-    date: 'മേയ് 05, 2024',
-    image: '/sarani/article-plant.png',
-    href: '/articles/paristhithi-utharavadithwam',
-  },
-]
 
 const fallbackStats = [
   { label: 'ഇഷ്യൂസ്', value: '25+', icon: BookOpen },
@@ -135,6 +86,21 @@ export default async function HomePage() {
     secondaryHref: safePathOrUrl(settings.home_hero_secondary_href, heroFallback.secondaryHref),
   }
   const heroDescriptionLines = hero.description.split('\n')
+
+  // Responsive Art Direction configuration
+  const commonImgProps = { alt: hero.imageAlt, fill: true, priority: true, quality: 100, sizes: '100vw' }
+  const { props: { srcSet: desktop } } = getImageProps({
+    ...commonImgProps,
+    src: settings.hero_image_desktop || settings.home_hero_image_url || heroFallback.imageUrl,
+  })
+  const { props: { srcSet: tablet } } = getImageProps({
+    ...commonImgProps,
+    src: settings.hero_image_tablet || settings.home_hero_image_url || heroFallback.imageUrl,
+  })
+  const { props: { srcSet: mobile, ...restImgProps } } = getImageProps({
+    ...commonImgProps,
+    src: settings.hero_image_mobile || settings.home_hero_image_url || heroFallback.imageUrl,
+  })
   const hideAuthor = settings.hide_article_author === 'true'
 
   // Map dynamic issues
@@ -146,10 +112,7 @@ export default async function HomePage() {
   }))
 
   // Combine dynamic and static issues, ensuring 4 items
-  const displayIssues = [
-    ...dynamicIssues,
-    ...fallbackIssues.slice(dynamicIssues.length)
-  ].slice(0, 4)
+  const displayIssues = dynamicIssues.slice(0, 4)
 
   // Map dynamic articles
   const dynamicArticles = (articlesData || []).map(article => {
@@ -166,10 +129,7 @@ export default async function HomePage() {
   })
 
   // Combine dynamic and static articles, ensuring 3 items
-  const displayPopularArticles = [
-    ...dynamicArticles,
-    ...fallbackPopularArticles.slice(dynamicArticles.length)
-  ].slice(0, 3)
+  const displayPopularArticles = dynamicArticles.slice(0, 3)
 
   // Merge stats
   const displayStats = fallbackStats.map(stat => {
@@ -184,16 +144,15 @@ export default async function HomePage() {
   return (
     <main className="min-h-screen bg-[#fdf6e3] text-[#2c241b]">
       <section className="relative isolate overflow-hidden border-b border-[#e8e4d9] bg-[#fdf6e3]">
-        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[61%] min-w-[660px] lg:block">
-          <Image
-            src={hero.imageUrl}
-            alt={hero.imageAlt}
-            fill
-            priority
-            sizes="61vw"
-            className="object-cover object-right-bottom"
-          />
-          <div className="absolute inset-y-0 left-0 w-2/5 bg-gradient-to-r from-[#fdf6e3] via-[#fdf6e3]/80 to-transparent" />
+        <div className="absolute inset-y-0 right-0 -z-10 w-full lg:w-[61%] lg:min-w-[660px]">
+          <picture>
+            <source media="(min-width: 1025px)" srcSet={desktop} />
+            <source media="(min-width: 768px)" srcSet={tablet} />
+            <source media="(max-width: 767px)" srcSet={mobile} />
+            <img {...restImgProps} className="object-cover object-right-bottom w-full h-full" />
+          </picture>
+          <div className="absolute inset-0 bg-[#fdf6e3]/70 lg:hidden" />
+          <div className="absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-[#fdf6e3] via-[#fdf6e3]/80 to-transparent lg:block" />
         </div>
 
         <div className="mx-auto flex min-h-[462px] w-full px-6 sm:px-10 lg:px-[50px]">

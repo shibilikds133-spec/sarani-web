@@ -2,6 +2,8 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { updateSettings } from '@/lib/actions/settings.actions'
 import { Settings as SettingsIcon, Globe, Share2, Mail, ImagePlus } from 'lucide-react'
 import { SettingsSaveButton } from '@/components/admin/SettingsSaveButton'
+import { ResponsiveHeroUploader } from '@/components/admin/ResponsiveHeroUploader'
+import { HeroPromptManager } from '@/components/admin/HeroPromptManager'
 import Image from 'next/image'
 
 async function getSettingsMap() {
@@ -97,46 +99,11 @@ export default async function AdminSettingsPage() {
                 name="home_hero_description"
               />
             </label>
-            <div className="md:col-span-2">
-              <input
-                key={settings.home_hero_image_url || 'hero-hidden'}
-                name="home_hero_image_url"
-                type="hidden"
-                defaultValue={settings.home_hero_image_url || '/sarani/hero-scene.png'}
-              />
-              <label className="block text-sm font-medium text-slate-700">Hero Image</label>
-              <div className="mt-2 grid gap-4 rounded-md border border-slate-200 bg-slate-50 p-4 md:grid-cols-[220px_minmax(0,1fr)]">
-                <div className="aspect-[1.6/1] overflow-hidden rounded-md border border-slate-200 bg-white">
-                  {settings.home_hero_image_url ? (
-                    <div className="relative h-full w-full">
-                      <Image
-                        src={settings.home_hero_image_url}
-                        alt="Hero preview"
-                        fill
-                        sizes="220px"
-                        className="object-cover"
-                      />
-                    </div>
-                  ) : (
-                    <div className="flex h-full items-center justify-center text-slate-400">
-                      <ImagePlus size={34} />
-                    </div>
-                  )}
-                </div>
-                <div className="flex flex-col justify-center">
-                  <input
-                    accept="image/*"
-                    className="block w-full text-sm text-slate-500 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-slate-700 hover:file:bg-slate-200"
-                    name="home_hero_image_file"
-                    type="file"
-                  />
-                  <p className="mt-2 text-xs leading-relaxed text-slate-500">
-                    Supabase Storage bucket: editor-images. Recommended size: 1600x700 or wider.
-                    Choose a file and click Save All Settings.
-                  </p>
-                </div>
-              </div>
-            </div>
+            <ResponsiveHeroUploader
+              mobileUrl={settings.hero_image_mobile || ''}
+              tabletUrl={settings.hero_image_tablet || ''}
+              desktopUrl={settings.hero_image_desktop || settings.home_hero_image_url || '/sarani/hero-scene.png'}
+            />
             <label className="block text-sm font-medium text-slate-700 md:col-span-2">
               Hero Image Alt Text
               <input
@@ -269,6 +236,13 @@ export default async function AdminSettingsPage() {
           <SettingsSaveButton />
         </div>
       </form>
+
+      {/* ── Hero Prompt Manager (standalone, outside the main settings form) ── */}
+      <HeroPromptManager
+        initialDesktop={settings.hero_prompt_desktop ?? ''}
+        initialTablet={settings.hero_prompt_tablet ?? ''}
+        initialMobile={settings.hero_prompt_mobile ?? ''}
+      />
     </main>
   )
 }

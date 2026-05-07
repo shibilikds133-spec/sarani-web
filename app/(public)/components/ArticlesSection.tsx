@@ -4,29 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import { getPublishedArticles } from '@/lib/queries/articles'
 import { getSettings } from '@/lib/queries/settings'
 
-const fallbackPopularArticles = [
-  {
-    title: 'സ്വപ്നങ്ങൾക്കൊരു ചിറക്',
-    author: 'ആര്യൻ തോമസ്',
-    date: 'മേയ് 10, 2024',
-    image: '/sarani/article-sun.png',
-    href: '/articles/swapnangalkkoru-chirak',
-  },
-  {
-    title: 'വായന ഒരു ജീവിതശൈലി',
-    author: 'നിമിഷ കെ.',
-    date: 'മേയ് 08, 2024',
-    image: '/sarani/article-book.png',
-    href: '/articles/vayana-oru-jeevithashaili',
-  },
-  {
-    title: 'പരിസ്ഥിതി: നമ്മോട് ഉത്തരവാദിത്വം',
-    author: 'അലീന മാത്യു',
-    date: 'മേയ് 05, 2024',
-    image: '/sarani/article-plant.png',
-    href: '/articles/paristhithi-utharavadithwam',
-  },
-]
+
 
 export async function ArticlesSection() {
   const [{ data: articlesData }, settings] = await Promise.all([
@@ -53,10 +31,7 @@ export async function ArticlesSection() {
     }
   })
 
-  const displayPopularArticles = [
-    ...dynamicArticles,
-    ...fallbackPopularArticles.slice(dynamicArticles.length),
-  ].slice(0, 3)
+  const displayPopularArticles = dynamicArticles.slice(0, 3)
 
   return (
     <aside className="border-t border-[#e8e4d9] pt-8 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">

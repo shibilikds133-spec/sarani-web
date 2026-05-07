@@ -1,11 +1,23 @@
 import type { Metadata } from 'next'
 import { Noto_Sans_Malayalam } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { Providers } from './providers'
 const notoSansMalayalam = Noto_Sans_Malayalam({
   subsets: ['malayalam', 'latin'],
   weight: ['400', '500', '600', '700', '800', '900'],
   variable: '--font-noto-malayalam',
+  display: 'swap',
+  preload: true,
+})
+
+const mvmSuparna = localFont({
+  src: '../public/fonts/MVM-Suparna-Regular.woff2',
+  variable: '--font-suparna',
+  display: 'swap',
+  weight: '400',
+  style: 'normal',
+  preload: true,
 })
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani-web-master.vercel.app'
@@ -68,8 +80,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ml">
-      <body className={`${notoSansMalayalam.variable} font-sans`}>
+    <html lang="ml" suppressHydrationWarning>
+      <body className={`${notoSansMalayalam.variable} ${mvmSuparna.variable} font-sans`} suppressHydrationWarning>
           <Providers>{children}</Providers>
         </body>
     </html>
