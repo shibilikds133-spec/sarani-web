@@ -24,7 +24,10 @@
     "clsx": "^2.1.1",
     "lucide-react": "^0.468.0",
     "next": "^15.0.0",
+<<<<<<< HEAD
     "next-nprogress-bar": "^2.4.7",
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "slugify": "^1.6.6",

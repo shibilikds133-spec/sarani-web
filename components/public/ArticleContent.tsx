@@ -51,13 +51,16 @@ function renderContent(node: TipTapNode): React.ReactNode {
     case 'image':
       return (
         <figure className="my-10">
-          <img 
-            src={node.attrs?.src} 
-            alt={node.attrs?.alt || ''} 
+          <img
+            src={node.attrs?.src}
+            alt={node.attrs?.alt || ''}
             title={node.attrs?.title}
+<<<<<<< HEAD
             loading="lazy"
             decoding="async"
-            className="w-full rounded-lg shadow-sm" 
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
+            className="w-full rounded-lg shadow-sm"
           />
           {node.attrs?.title && (
             <figcaption className="mt-3 text-center text-sm text-slate-500">{node.attrs.title}</figcaption>

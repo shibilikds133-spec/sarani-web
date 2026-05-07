@@ -1,8 +1,15 @@
+<<<<<<< HEAD
 import { unstable_cache } from 'next/cache'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 async function _getPublicStats() {
   const supabase = createAdminClient()
+=======
+import { createClient } from '@/lib/supabase/server'
+
+export async function getPublicStats() {
+  const supabase = await createClient()
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
 
   const [
     issues,
@@ -18,6 +25,7 @@ async function _getPublicStats() {
   }
 }
 
+<<<<<<< HEAD
 export const getPublicStats = unstable_cache(
   _getPublicStats,
   ['public-stats'],
@@ -26,13 +34,17 @@ export const getPublicStats = unstable_cache(
 
 async function _getAuthors() {
   const supabase = createAdminClient()
+=======
+export async function getAuthors() {
+  const supabase = await createClient()
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
   const { data } = await supabase
     .from('articles')
     .select('author_name, author_image_url')
     .eq('is_published', true)
-    
+
   if (!data) return []
-  
+
   const authorsMap = new Map<string, string | null>()
   data.forEach((article) => {
     const name = article.author_name || 'Admin'
@@ -42,7 +54,7 @@ async function _getAuthors() {
       authorsMap.set(name, article.author_image_url)
     }
   })
-  
+
   return Array.from(authorsMap.entries())
     .map(([name, imageUrl]) => ({
       name,
@@ -50,9 +62,12 @@ async function _getAuthors() {
     }))
     .sort((a, b) => a.name.localeCompare(b.name, 'ml'))
 }
+<<<<<<< HEAD
 
 export const getAuthors = unstable_cache(
   _getAuthors,
   ['public-authors'],
   { revalidate: 120, tags: ['articles'] },
 )
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d

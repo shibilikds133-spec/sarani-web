@@ -1,10 +1,16 @@
 import { getMediaLibrary } from '@/lib/queries/media'
 import { uploadMedia, deleteMedia } from '@/lib/actions/upload.actions'
+<<<<<<< HEAD
 import { Trash2, ExternalLink, FileIcon } from 'lucide-react'
 import { formatDate } from '@/lib/utils/formatDate'
 import { revalidatePath } from 'next/cache'
 import Image from 'next/image'
 import { MediaUploadButton } from '@/components/admin/MediaUploadButton'
+=======
+import { Trash2, Upload, ExternalLink, FileIcon } from 'lucide-react'
+import { formatDate } from '@/lib/utils/formatDate'
+import { revalidatePath } from 'next/cache'
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
 
 export default async function AdminMediaPage() {
   const media = await getMediaLibrary()
@@ -39,7 +45,17 @@ export default async function AdminMediaPage() {
             <option value="issue-covers">Issue Covers</option>
             <option value="author-avatars">Author Avatars</option>
           </select>
+<<<<<<< HEAD
           <MediaUploadButton />
+=======
+          <button 
+            type="submit"
+            className="inline-flex items-center gap-2 rounded-md bg-sarani-leaf px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sarani-leaf/90 transition-colors"
+          >
+            <Upload size={18} />
+            Upload
+          </button>
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
         </form>
       </div>
 
@@ -53,6 +69,7 @@ export default async function AdminMediaPage() {
             <div key={item.id} className="group relative rounded-md border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md transition-shadow">
               <div className="aspect-square bg-slate-100 flex items-center justify-center overflow-hidden">
                 {item.mime_type?.startsWith('image/') ? (
+<<<<<<< HEAD
                   <div className="relative w-full h-full">
                     <Image
                       src={item.public_url}
@@ -62,6 +79,13 @@ export default async function AdminMediaPage() {
                       className="object-cover transition-transform group-hover:scale-105"
                     />
                   </div>
+=======
+                  <img 
+                    src={item.public_url} 
+                    alt={item.file_name} 
+                    className="w-full h-full object-cover transition-transform group-hover:scale-105"
+                  />
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
                 ) : (
                   <FileIcon size={48} className="text-slate-300" />
                 )}

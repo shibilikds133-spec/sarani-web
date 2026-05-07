@@ -2,7 +2,11 @@ import { MetadataRoute } from 'next'
 import { createClient } from '@/lib/supabase/server'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+<<<<<<< HEAD
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani-web-master.vercel.app'
+=======
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani.in'
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
   const supabase = await createClient()
 
   // Fetch dynamic slugs and updated dates

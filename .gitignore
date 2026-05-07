@@ -5,6 +5,9 @@ dist/
 .env*.local
 .vercel/
 *.tsbuildinfo
+<<<<<<< HEAD
 
 .vercel
 .env
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d

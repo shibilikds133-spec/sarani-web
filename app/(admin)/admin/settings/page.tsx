@@ -1,10 +1,14 @@
 import { createAdminClient } from '@/lib/supabase/admin'
 import { updateSettings } from '@/lib/actions/settings.actions'
+<<<<<<< HEAD
 import { Settings as SettingsIcon, Globe, Share2, Mail, ImagePlus } from 'lucide-react'
 import { SettingsSaveButton } from '@/components/admin/SettingsSaveButton'
 import { ResponsiveHeroUploader } from '@/components/admin/ResponsiveHeroUploader'
 import { HeroPromptManager } from '@/components/admin/HeroPromptManager'
 import Image from 'next/image'
+=======
+import { Settings as SettingsIcon, Save, Globe, Share2, Mail, ImagePlus } from 'lucide-react'
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
 
 async function getSettingsMap() {
   const supabase = createAdminClient()
@@ -99,11 +103,50 @@ export default async function AdminSettingsPage() {
                 name="home_hero_description"
               />
             </label>
+<<<<<<< HEAD
             <ResponsiveHeroUploader
               mobileUrl={settings.hero_image_mobile || ''}
               tabletUrl={settings.hero_image_tablet || ''}
               desktopUrl={settings.hero_image_desktop || settings.home_hero_image_url || '/sarani/hero-scene.png'}
             />
+=======
+            <div className="md:col-span-2">
+              <input
+                key={settings.home_hero_image_url || 'hero-hidden'}
+                name="home_hero_image_url"
+                type="hidden"
+                defaultValue={settings.home_hero_image_url || '/sarani/hero-scene.png'}
+              />
+              <label className="block text-sm font-medium text-slate-700">Hero Image</label>
+              <div className="mt-2 grid gap-4 rounded-md border border-slate-200 bg-slate-50 p-4 md:grid-cols-[220px_minmax(0,1fr)]">
+                <div className="aspect-[1.6/1] overflow-hidden rounded-md border border-slate-200 bg-white">
+                  {settings.home_hero_image_url ? (
+                    <img
+                      src={settings.home_hero_image_url}
+                      alt="Hero preview"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-slate-400">
+                      <ImagePlus size={34} />
+                    </div>
+                  )}
+                </div>
+                <div className="flex flex-col justify-center">
+                  <input
+                    accept="image/*"
+                    className="block w-full text-sm text-slate-500 file:mr-4 file:rounded-md file:border-0 file:bg-slate-100 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-slate-700 hover:file:bg-slate-200"
+                    name="home_hero_image_file"
+                    type="file"
+                  />
+                  <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                    Supabase Storage bucket: editor-images. Recommended size: 1600x700 or wider.
+                    Choose a file and click Save All Settings.
+                  </p>
+                </div>
+              </div>
+            </div>
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
             <label className="block text-sm font-medium text-slate-700 md:col-span-2">
               Hero Image Alt Text
               <input
@@ -233,6 +276,7 @@ export default async function AdminSettingsPage() {
         </section>
 
         <div className="flex items-center justify-end border-t border-slate-100 pt-6">
+<<<<<<< HEAD
           <SettingsSaveButton />
         </div>
       </form>
@@ -243,6 +287,17 @@ export default async function AdminSettingsPage() {
         initialTablet={settings.hero_prompt_tablet ?? ''}
         initialMobile={settings.hero_prompt_mobile ?? ''}
       />
+=======
+          <button 
+            className="rounded-md bg-sarani-leaf px-8 py-3 text-sm font-semibold text-white hover:bg-sarani-leaf/90 transition-colors shadow-md flex items-center gap-2" 
+            type="submit"
+          >
+            <Save size={18} />
+            Save All Settings
+          </button>
+        </div>
+      </form>
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
     </main>
   )
 }

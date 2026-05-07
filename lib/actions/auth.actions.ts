@@ -2,6 +2,8 @@
 
 import { createClient } from '@/lib/supabase/server'
 import { createAdminClient } from '@/lib/supabase/admin'
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
 import { redirect } from 'next/navigation'
 import { revalidatePath } from 'next/cache'
 
@@ -47,6 +49,7 @@ export async function loginAction(formData: FormData) {
   }
 }
 
+<<<<<<< HEAD
 export async function signupAction(formData: FormData) {
   const supabase = await createClient()
   const adminClient = createAdminClient()
@@ -95,6 +98,8 @@ export async function signupAction(formData: FormData) {
   return { success: true }
 }
 
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
 export async function logoutAction() {
   const supabase = await createClient()
   await supabase.auth.signOut()

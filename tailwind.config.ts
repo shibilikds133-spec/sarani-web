@@ -10,7 +10,11 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-noto-malayalam)', 'system-ui', 'sans-serif'],
+<<<<<<< HEAD
         suparna: ['var(--font-suparna)', 'sans-serif'],
+=======
+        suparna: ['MVMSuparna', 'sans-serif'],
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
       },
       colors: {
         sarani: {

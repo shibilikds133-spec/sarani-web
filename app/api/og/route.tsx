@@ -119,7 +119,11 @@ export async function GET(req: NextRequest) {
                   fontFamily: '"Noto Sans Malayalam"',
                 }}
               >
+<<<<<<< HEAD
                 {new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani-web-master.vercel.app').hostname}
+=======
+                sarani.in
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
               </div>
             </div>
           </div>

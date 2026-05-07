@@ -43,6 +43,12 @@ async function _getArticleBySlug(slug: string) {
   const supabase = createAdminClient()
 
   return await supabase
+=======
+export async function getArticleBySlug(slug: string) {
+  const supabase = await createClient()
+
+  return supabase
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
     .from('articles')
     .select(
       `
@@ -57,12 +63,15 @@ async function _getArticleBySlug(slug: string) {
     .single()
 }
 
+<<<<<<< HEAD
 export const getArticleBySlug = unstable_cache(
   _getArticleBySlug,
   ['article-by-slug'],
   { revalidate: 60, tags: ['articles'] },
 )
 
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
 export async function getRelatedArticles(articleId: string, issueId: string) {
   const supabase = await createClient()
 
@@ -151,4 +160,7 @@ export async function getArticlesByCategorySlug(categorySlug: string) {
 
   return { category, articles: articles || [] }
 }
+<<<<<<< HEAD
 
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d

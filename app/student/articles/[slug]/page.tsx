@@ -20,7 +20,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `${article.title} | സരണി`
   const description = article.excerpt || 'സരണി മലയാളം ഡിജിറ്റൽ മാഗസിൻ ലേഖനം.'
   
+<<<<<<< HEAD
   const ogUrl = new URL('/api/og', process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani-web-master.vercel.app')
+=======
+  const ogUrl = new URL('/api/og', process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani.in')
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
   ogUrl.searchParams.set('title', article.title)
   ogUrl.searchParams.set('type', 'ലേഖനം')
   if (article.cover_image_url) {
@@ -72,7 +76,11 @@ export default async function ArticlePage({ params }: PageProps) {
   const hideAuthor = settings.hide_article_author === 'true'
 
   return (
+<<<<<<< HEAD
     <main className="min-h-screen pb-24 pt-[102px]">
+=======
+    <main className="min-h-screen pb-24">
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
       {/* Cover Image Section */}
       {article.cover_image_url && (
         <div className="relative w-full h-[40vh] md:h-[60vh] max-h-[600px] bg-[#e8e4d9] mb-12 md:mb-16">
@@ -88,7 +96,11 @@ export default async function ArticlePage({ params }: PageProps) {
 
       {/* Article Header */}
       <article className="mx-auto max-w-[800px] px-6 sm:px-10">
+<<<<<<< HEAD
         <header className="mb-12 text-center pt-8">
+=======
+        <header className="mb-12 text-center">
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
           <div className="flex items-center justify-center gap-4 text-[13px] font-bold text-[#4a3d2f] uppercase tracking-widest mb-6">
             <span>{article.published_at ? formatDate(article.published_at) : 'Unpublished'}</span>
             {article.read_time_minutes > 0 && (

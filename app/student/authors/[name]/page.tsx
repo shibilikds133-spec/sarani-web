@@ -46,7 +46,11 @@ export default async function AuthorProfilePage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen pb-24">
+<<<<<<< HEAD
       <header className="border-b border-[#e8e4d9] pt-28 pb-12 lg:pt-36 lg:pb-16 bg-[#fcf9f2]">
+=======
+      <header className="border-b border-[#e8e4d9] py-12 lg:py-16 bg-[#fcf9f2]">
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
         <div className="mx-auto w-full max-w-4xl px-6 sm:px-10">
           <p className="text-sm font-bold uppercase tracking-widest text-[#e6c27a] mb-2">Author</p>
           <h1 className="text-4xl md:text-5xl font-black text-[#2c241b]">{decodedName}</h1>

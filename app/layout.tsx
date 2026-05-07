@@ -1,12 +1,17 @@
 import type { Metadata } from 'next'
 import { Noto_Sans_Malayalam } from 'next/font/google'
+<<<<<<< HEAD
 import localFont from 'next/font/local'
 import './globals.css'
 import { Providers } from './providers'
+=======
+import './globals.css'
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
 const notoSansMalayalam = Noto_Sans_Malayalam({
   subsets: ['malayalam', 'latin'],
   weight: ['400', '500', '600', '700', '800', '900'],
   variable: '--font-noto-malayalam',
+<<<<<<< HEAD
   display: 'swap',
   preload: true,
 })
@@ -21,6 +26,11 @@ const mvmSuparna = localFont({
 })
 
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani-web-master.vercel.app'
+=======
+})
+
+const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://sarani.in'
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -80,10 +90,15 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
+<<<<<<< HEAD
     <html lang="ml" suppressHydrationWarning>
       <body className={`${notoSansMalayalam.variable} ${mvmSuparna.variable} font-sans`} suppressHydrationWarning>
           <Providers>{children}</Providers>
         </body>
+=======
+    <html lang="ml">
+      <body className={`${notoSansMalayalam.variable} font-sans`}>{children}</body>
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
     </html>
   )
 }

@@ -1,7 +1,10 @@
 import Link from 'next/link'
 import { getAdminStudents } from '@/lib/queries/students'
 import { Users, Plus } from 'lucide-react'
+<<<<<<< HEAD
 import ApproveStudentButton from '@/components/admin/ApproveStudentButton'
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
 
 export default async function AdminStudentsPage() {
   const { data: students } = await getAdminStudents()
@@ -35,7 +38,10 @@ export default async function AdminStudentsPage() {
                 <th className="px-4 py-3 text-left font-semibold text-slate-700">Class</th>
                 <th className="px-4 py-3 text-left font-semibold text-slate-700">Roll</th>
                 <th className="px-4 py-3 text-left font-semibold text-slate-700">Email (Login)</th>
+<<<<<<< HEAD
                 <th className="px-4 py-3 text-left font-semibold text-slate-700">Status</th>
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
                 <th className="px-4 py-3"></th>
               </tr>
             </thead>
@@ -47,6 +53,7 @@ export default async function AdminStudentsPage() {
                   <td className="px-4 py-3 text-slate-600">{student.class_name || '—'}</td>
                   <td className="px-4 py-3 text-slate-600">{student.roll_number || '—'}</td>
                   <td className="px-4 py-3 text-slate-400 font-mono text-xs">{student.email}</td>
+<<<<<<< HEAD
                   <td className="px-4 py-3">
                     {student.status === 'approved' ? (
                       <span className="inline-flex items-center rounded-full bg-green-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-green-700 border border-green-200">
@@ -68,6 +75,15 @@ export default async function AdminStudentsPage() {
                         Edit
                       </Link>
                     </div>
+=======
+                  <td className="px-4 py-3 text-right">
+                    <Link
+                      href={`/admin/students/${student.id}`}
+                      className="text-xs font-semibold text-sarani-leaf hover:underline"
+                    >
+                      Edit
+                    </Link>
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
                   </td>
                 </tr>
               ))}

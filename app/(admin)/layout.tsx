@@ -7,9 +7,15 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const headersList = await headers()
   const pathname = headersList.get('x-pathname') ?? ''
 
+<<<<<<< HEAD
   // The /login and /signup pages live inside this route group but must NOT be guarded.
   // Render children bare (no admin nav, no auth check) for these routes.
   if (pathname === '/login' || pathname === '/signup') {
+=======
+  // The /login page lives inside this route group but must NOT be guarded.
+  // Render children bare (no admin nav, no auth check) for the login route.
+  if (pathname === '/login') {
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
     return <>{children}</>
   }
 

@@ -4,7 +4,11 @@ export async function getAdminStudents() {
   const supabase = createAdminClient()
   return supabase
     .from('profiles')
+<<<<<<< HEAD
     .select('id, full_name, email, school_name, class_name, roll_number, status, created_at')
+=======
+    .select('id, full_name, email, school_name, class_name, roll_number, created_at')
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
     .eq('is_student', true)
     .order('full_name')
 }

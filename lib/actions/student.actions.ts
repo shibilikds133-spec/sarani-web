@@ -19,16 +19,16 @@ function generatePassword(roll: string) {
 export async function createStudentAccount(formData: FormData) {
   const { supabase } = await ensureAdmin()
 
-  const full_name   = String(formData.get('full_name') || '').trim()
+  const full_name = String(formData.get('full_name') || '').trim()
   const school_name = String(formData.get('school_name') || '').trim()
-  const class_name  = String(formData.get('class_name') || '').trim()
+  const class_name = String(formData.get('class_name') || '').trim()
   const roll_number = String(formData.get('roll_number') || '').trim()
 
   if (!full_name || !roll_number) {
     return { error: 'Full name and roll number are required.' }
   }
 
-  const email    = generateEmail(roll_number)
+  const email = generateEmail(roll_number)
   const password = generatePassword(roll_number)
 
   // Create Supabase Auth user
@@ -72,9 +72,9 @@ export async function updateStudentProfile(id: string, formData: FormData) {
   const { supabase } = await ensureAdmin()
 
   const { error } = await supabase.from('profiles').update({
-    full_name:   String(formData.get('full_name') || '').trim(),
+    full_name: String(formData.get('full_name') || '').trim(),
     school_name: String(formData.get('school_name') || '').trim(),
-    class_name:  String(formData.get('class_name') || '').trim(),
+    class_name: String(formData.get('class_name') || '').trim(),
     roll_number: String(formData.get('roll_number') || '').trim(),
   }).eq('id', id)
 
@@ -114,13 +114,14 @@ export async function deleteStudentAccount(id: string) {
   revalidatePath('/admin/students')
   return { success: true }
 }
+<<<<<<< HEAD
 
 export async function approveStudentAction(id: string) {
   const { supabase } = await ensureAdmin()
 
   // Force confirm the email in Auth using the admin client
-  const { error: authError } = await supabase.auth.admin.updateUserById(id, { 
-    email_confirm: true 
+  const { error: authError } = await supabase.auth.admin.updateUserById(id, {
+    email_confirm: true
   })
 
   if (authError) console.error('Auth confirm error:', authError.message)
@@ -135,3 +136,5 @@ export async function approveStudentAction(id: string) {
   revalidatePath('/admin/students')
   return { success: true }
 }
+=======
+>>>>>>> c0850740193028891a21bcd41de25e2609bda39d
