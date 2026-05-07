@@ -42,7 +42,7 @@ export default async function ProfilePage() {
 
   return (
     <main className="min-h-screen pb-24">
-      <header className="border-b border-[#e8e4d9] py-12 lg:py-16 bg-[#fcf9f2]">
+      <header className="border-b border-[#e8e4d9] pt-28 pb-12 lg:pt-36 lg:pb-16 bg-[#fcf9f2]">
         <div className="mx-auto w-full max-w-4xl px-6 sm:px-10">
           <div className="flex items-center gap-4 mb-6">
             <div className="w-16 h-16 rounded-full bg-[#e8e4d9] flex items-center justify-center">

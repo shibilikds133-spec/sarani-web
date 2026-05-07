@@ -72,7 +72,7 @@ export default async function IssueDetailPage({ params }: PageProps) {
   return (
     <main className="min-h-screen pb-24 pt-[102px]">
       {/* Issue Header */}
-      <header className="border-b border-[#e8e4d9] py-16 lg:py-24">
+      <header className="border-b border-[#e8e4d9] pt-32 pb-16 lg:pt-40 lg:pb-24">
         <div className="mx-auto flex w-full max-w-[1672px] flex-col items-center gap-12 px-6 md:flex-row sm:px-10 lg:px-[50px]">
           
           {/* Cover Image */}

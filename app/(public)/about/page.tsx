@@ -27,7 +27,7 @@ const features = [
 export default function AboutPage() {
   return (
     <main className="min-h-screen pb-24 bg-[#fdf6e3]">
-      <header className="border-b border-[#e8e4d9] py-16 lg:py-24 bg-white relative overflow-hidden">
+      <header className="border-b border-[#e8e4d9] pt-32 pb-16 lg:pt-40 lg:pb-24 bg-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
            <div className="suparna-bold text-[300px] absolute -bottom-20 -right-20 pointer-events-none select-none">kcWn</div>
         </div>

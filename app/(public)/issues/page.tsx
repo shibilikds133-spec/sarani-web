@@ -11,7 +11,7 @@ export default async function IssuesPage() {
 
   return (
     <main className="min-h-screen pb-24">
-      <header className="border-b border-[#e8e4d9] py-12 lg:py-16">
+      <header className="border-b border-[#e8e4d9] pt-28 pb-12 lg:pt-36 lg:pb-16">
         <div className="mx-auto w-full max-w-[1672px] px-6 sm:px-10 lg:px-[50px]">
           <h1 className="text-4xl md:text-5xl font-black text-[#2c241b]">ലക്കങ്ങൾ</h1>
           <p className="mt-4 text-[16px] font-medium text-[#4a3d2f]">

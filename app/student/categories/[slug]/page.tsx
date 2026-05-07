@@ -37,7 +37,7 @@ export default async function CategoryPage({ params }: PageProps) {
 
   return (
     <main className="min-h-screen pb-24">
-      <header className="border-b border-[#e8e4d9] py-12 lg:py-16">
+      <header className="border-b border-[#e8e4d9] pt-28 pb-12 lg:pt-36 lg:pb-16">
         <div className="mx-auto w-full max-w-[1672px] px-6 sm:px-10 lg:px-[50px]">
           <p className="mb-2 text-[13px] font-bold uppercase tracking-widest text-[#4a3d2f]">
             വിഭാഗം

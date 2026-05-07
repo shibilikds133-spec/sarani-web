@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen pb-24">
-      <header className="border-b border-[#e8e4d9] py-16 lg:py-24 bg-[#fcf9f2]">
+      <header className="border-b border-[#e8e4d9] pt-32 pb-16 lg:pt-40 lg:pb-24 bg-[#fcf9f2]">
         <div className="mx-auto w-full max-w-4xl px-6 text-center sm:px-10">
           <p className="mb-4 text-[14px] font-bold uppercase tracking-widest text-[#e6c27a]">
             ABOUT SARANI
